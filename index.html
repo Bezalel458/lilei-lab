@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Augustine Wisely Bezalel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  --paper:#F7F5F0;--panel:#FFFFFF;--ink:#15171C;--muted:#6B6F76;--rule:#DCD7CD;
+  --accent:#0E6F74;--accent-2:#C2572B;
+  --sans:"IBM Plex Sans",ui-sans-serif,system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#0F1113;--panel:#15181B;--ink:#E9E7E2;--muted:#8E949C;
+    --rule:#262A2F;--accent:#4FB3B8;--accent-2:#E08A5B;color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0F1113;--panel:#15181B;--ink:#E9E7E2;--muted:#8E949C;
+  --rule:#262A2F;--accent:#4FB3B8;--accent-2:#E08A5B;color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  background:var(--paper);color:var(--ink);font-family:var(--sans);
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:clamp(24px,5vw,48px);
+  line-height:1.5;-webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(20px,3.4vw,32px)}
+.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0}
+h1{font-size:clamp(26px,5.2vw,40px);line-height:1.08;margin:6px 0 0;font-weight:600;letter-spacing:-.02em;text-wrap:balance}
+.standfirst{margin:10px 0 0;max-width:58ch;color:var(--muted);font-size:clamp(14px,1.9vw,16px)}
+.standfirst b{color:var(--ink);font-weight:500}
+.panel{background:var(--panel);border:1px solid var(--rule);border-radius:3px;padding:clamp(14px,2.4vw,20px)}
+.panel-head{display:flex;align-items:baseline;gap:10px;margin-bottom:12px}
+.tag{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.1em;color:var(--paper);background:var(--ink);padding:2px 6px;border-radius:2px}
+.panel-head h2{margin:0;font-size:12px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-family:var(--mono)}
+.plot{position:relative;width:100%;aspect-ratio:16/8;max-width:100%;min-height:210px}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.node{position:absolute;transform:translate(-50%,-50%);background:none;border:0;padding:8px 9px;margin:0;cursor:pointer;
+  font-family:var(--mono);font-size:11px;letter-spacing:.02em;color:var(--muted);white-space:nowrap;border-radius:3px;transition:color .18s ease}
+.node:hover{color:var(--ink)}
+.node[aria-current="true"]{color:var(--accent);font-weight:500}
+.node:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.legend{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:baseline;margin-top:14px}
+.legend .k{font-family:var(--mono);font-size:12px;color:var(--accent-2);white-space:nowrap}
+.legend h3{margin:0;font-size:clamp(15px,2.2vw,17px);font-weight:600;letter-spacing:-.01em}
+.legend p{grid-column:2;margin:2px 0 0;font-size:14.5px;color:var(--muted);max-width:60ch;min-width:0}
+.legend p em{color:var(--ink);font-style:normal;font-weight:500}
+.bring{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.bring li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline;font-size:14.5px;min-width:0}
+.bring span{font-family:var(--mono);font-size:11px;color:var(--accent);letter-spacing:.08em}
+footer{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding-top:4px;font-family:var(--mono);font-size:12.5px;color:var(--muted)}
+footer a{color:var(--accent);text-decoration:none;border-bottom:1px solid transparent}
+footer a:hover{border-bottom-color:var(--accent)}
+.mail{display:inline-flex;align-items:center;gap:8px}
+.mail code{font-family:var(--mono);font-size:12.5px;color:var(--ink);user-select:all}
+.copy{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;background:none;border:1px solid var(--rule);
+  color:var(--muted);padding:3px 7px;border-radius:2px;cursor:pointer}
+.copy:hover{color:var(--ink);border-color:var(--muted)}
+nav{display:flex;gap:2px;border-bottom:1px solid var(--rule);margin-top:4px}
+nav button{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;background:none;border:0;
+  border-bottom:2px solid transparent;color:var(--muted);padding:8px 2px;margin-right:22px;cursor:pointer;transition:color .16s ease}
+nav button:hover{color:var(--ink)}
+nav button[aria-current="true"]{color:var(--ink);border-bottom-color:var(--accent-2)}
+nav button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.page{display:flex;flex-direction:column;gap:clamp(20px,3.4vw,32px)}
+.page[hidden]{display:none}
+.tracks{display:grid;gap:0}
+.track{border-top:1px solid var(--rule)}
+.track:first-child{border-top:0}
+.track>button{width:100%;display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:baseline;background:none;border:0;
+  padding:13px 0;margin:0;cursor:pointer;text-align:left;color:inherit;font-family:inherit}
+.track>button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.track .num{font-family:var(--mono);font-size:11px;color:var(--accent-2);letter-spacing:.08em}
+.track .ttl{font-size:clamp(15px,2.3vw,18px);font-weight:600;letter-spacing:-.012em;min-width:0;line-height:1.3}
+.track .sting{display:block;margin-top:3px;font-size:14px;font-weight:400;color:var(--muted);letter-spacing:0}
+.track[data-open="true"] .sting{color:var(--ink)}
+.track .chev{font-family:var(--mono);font-size:13px;color:var(--muted);transition:transform .2s ease}
+.track[data-open="true"] .chev{transform:rotate(45deg)}
+.track[data-open="true"] .ttl{color:var(--accent)}
+.body{display:none;padding:0 0 15px 0;margin-left:28px}
+.track[data-open="true"] .body{display:block}
+.body p{margin:0 0 9px;font-size:14.5px;color:var(--muted);max-width:62ch}
+.body p:last-child{margin-bottom:0}
+.body em{color:var(--ink);font-style:normal;font-weight:500}
+.body .why{font-family:var(--mono);font-size:11.5px;letter-spacing:.02em;color:var(--accent);border-left:2px solid var(--rule);padding-left:10px}
+.cite{font-family:var(--mono);font-size:11px;line-height:1.55;color:var(--muted);margin:0 0 14px;max-width:70ch}
+.cite i{color:var(--ink);font-style:normal}
+.qfig{position:relative;width:100%;aspect-ratio:16/5.4;min-height:148px;margin-bottom:4px}
+.qfig canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.capwrap{position:relative;width:100%;aspect-ratio:16/7;min-height:200px}
+.capwrap canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.controls{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;margin-top:14px}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:2px;overflow:hidden}
+.seg button{font-family:var(--mono);font-size:11px;letter-spacing:.06em;background:none;border:0;color:var(--muted);padding:8px 11px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.seg button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.hint{font-family:var(--mono);font-size:11.5px;color:var(--accent-2);letter-spacing:.02em;flex-basis:100%;min-height:1.4em}
+.mine{margin:0 0 13px;font-size:14px;color:var(--muted);max-width:62ch;border-left:2px solid var(--accent-2);padding-left:11px}
+.mine b{color:var(--ink);font-weight:500}
+.eq{font-family:var(--mono);font-size:13px;color:var(--accent);letter-spacing:.02em}
+.prose p{margin:0 0 9px;font-size:14.5px;max-width:64ch}
+.prose p:last-child{margin-bottom:0}
+.prose p.lead{font-size:14.5px;font-weight:400;letter-spacing:0}
+.prose strong{font-weight:500}
+.caveat{font-family:var(--mono);font-size:10.5px;letter-spacing:.02em;color:var(--muted);margin:11px 0 0;max-width:66ch}
+@media (max-width:520px){
+  .legend{grid-template-columns:1fr;gap:2px}
+  .legend p{grid-column:1}
+  .node{font-size:10px;padding:7px}
+  nav button{margin-right:16px;font-size:10px}
+  .body{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <p class="eyebrow">for dr li lei &middot; department of ophthalmology, nus</p>
+    <h1>Augustine Wisely Bezalel</h1>
+    <p class="standfirst" id="sf">Three questions I came away with from the cardiac digital twin work, and where I could contribute.</p>
+  </header>
+  <nav>
+    <button data-p="1" aria-current="true">01 · what i'd contribute</button>
+    <button data-p="2">02 · how i read your result</button>
+    <button data-p="3">03 · what i've done</button>
+  </nav>
+  <div class="page" id="p1">
+  <section class="panel">
+    <div class="panel-head"><span class="tag">A</span><h2>three questions, after reading closely · tap one</h2></div>
+    <p class="cite">from <i>Solving the Inverse Problem of Electrocardiography for Cardiac Digital Twins: A Survey</i>, Li, Camps, Rodriguez &amp; Grau, IEEE Reviews in Biomedical Engineering 18, 2025, pp. 316-336.</p>
+    <div class="qfig"><canvas id="qf" aria-label="schematic of the selected question" role="img"></canvas></div>
+    <div class="tracks">
+
+      <div class="track" data-open="true">
+        <button aria-expanded="true"><span class="num">01</span><span class="ttl">Quantifying prediction uncertainty, named in the survey as a persisting challenge.<span class="sting">discrimination and calibration are independent. a model can rank flawlessly and still lie about its confidence.</span></span><span class="chev">+</span></button>
+        <div class="body">
+          <p>The survey closes on three open problems, and uncertainty quantification is the one I keep coming back to, because for a digital twin it is not a refinement, it is the whole clinical proposition. A personalised electrophysiology parameter without an interval is a number nobody should act on.</p>
+          <p>The thing worth separating is that <em>discrimination and calibration are independent properties</em>, and almost all reported metrics measure only the first. AUC, C-index and accuracy are invariant to any monotone transformation of the scores, so a model whose confidences are uniformly inflated scores exactly as well as one that is honest.</p>
+          <p>In practice deep networks are reliably overconfident, and the direction matters: in the simulation on the next tab, of the cases the model calls 95 per cent certain it is right 93 per cent of the time, and the shortfall sits in exactly the cases a clinician would have wanted flagged. The next tab holds discrimination exactly constant and varies only the calibration.</p>
+          <p>Temperature scaling fixes most of it, costs one scalar fitted on a validation set, and leaves every ranking metric untouched. The expected calibration error is the number I would want reported alongside the C-index.</p>
+          <p class="why">for a digital twin the interval is the product, not the point estimate.</p>
+        </div>
+      </div>
+
+      <div class="track">
+        <button aria-expanded="false"><span class="num">02</span><span class="ttl">The ECG inverse problem is ill-posed, and physics-informed learning is the proposed route.<span class="sting">a prior that makes the problem solvable also decides part of the answer.</span></span><span class="chev">+</span></button>
+        <div class="body">
+          <p>Classifying the field into deterministic and probabilistic, conventional and learned, is the cleanest map of this area I have read, and the argument for integrating physics laws with deep models is the right one.</p>
+          <p>The caution is the same one that applies anywhere a regulariser rescues an underdetermined fit: <em>the prior is not a neutral tie-breaker, it selects among solutions that fit the data equally well</em>. When the prior is a physics model, that is far better than a smoothness penalty, but it is still a commitment, and a reconstructed activation map inherits it.</p>
+          <p>What I would want is the sensitivity curve: the clinical quantity plotted against the weight on the physics term. Flat is convincing. Steep means the result is substantially a property of the model. This is the one thing on your survey I have actually written code for, in a different modality.</p>
+          <p class="why">i fitted an ill-posed diffusion model for a year, and this is the question i never stopped asking.</p>
+        </div>
+      </div>
+
+      <div class="track">
+        <button aria-expanded="false"><span class="num">03</span><span class="ttl">Moving from cardiac digital twins into ophthalmology.<span class="sting">the eye has something the heart does not: a cheap, repeatable, direct image of the organ.</span></span><span class="chev">+</span></button>
+        <div class="body">
+          <p>The move across organs is the thing I would most like to ask you about. In cardiac work the inverse problem exists because the source is inaccessible and you are inferring it from body-surface potentials. In the eye, the structure is directly imaged.</p>
+          <p>That changes what a twin is for. It is less about reconstructing something hidden and more about <em>forward prediction under intervention</em>: what this optic nerve head looks like in three years, under this pressure, on this treatment. The ill-posedness moves from the measurement into the dynamics.</p>
+          <p>It also means the validation is tractable in a way cardiac twins struggle with, because the ground truth arrives at the next clinic visit. A model that predicts the next scan and is scored against it is a much harder test than a reconstruction compared to a simulation.</p>
+          <p class="why">the validation problem that limits cardiac twins is partly solved for free in the eye.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="panel prose">
+    <div class="panel-head"><span class="tag">B</span><h2>why this group</h2></div>
+    <p class="lead">I am a 2026 biomedical engineering graduate now in R&amp;D at Siemens Healthineers, and a group working on inverse problems and multimodal medical imaging from an engineering rather than a clinical starting point is where I think I would be most useful.</p>
+    <p class="lead">My own work has been on an ill-posed fit of a different kind: an automated FSL and Luigi diffusion pipeline at University Medical Center Groningen, and a final-year thesis estimating subject-specific haemodynamic response functions in ADNI, which is deconvolution with a prior doing much of the work.</p>
+  </section>
+  </div>
+  <div class="page" id="p2" hidden>
+  <section class="panel">
+    <div class="panel-head"><span class="tag">C</span><h2>same ranking, different honesty</h2></div>
+    <p class="mine"><b>Every setting below has exactly the same AUC.</b> The ordering of the predictions never changes, so every ranking metric is identical. Only the confidence attached to them moves. <span class="eq">ECE = &Sigma; (n<sub>b</sub>/N) &middot; |acc<sub>b</sub> &minus; conf<sub>b</sub>|</span></p>
+    <div class="capwrap"><canvas id="cap" aria-label="simulated reliability diagram and expected calibration error at fixed discrimination" role="img"></canvas></div>
+    <div class="controls">
+      <span class="seg" role="group" aria-label="calibration">
+        <button id="g-over" aria-pressed="true">overconfident</button>
+        <button id="g-cal" aria-pressed="false">temperature scaled</button>
+        <button id="g-under" aria-pressed="false">underconfident</button>
+      </span>
+      <span class="hint" id="hint">overconfident: the AUC is unchanged, but the stated probabilities are systematically too sure.</span>
+    </div>
+    <p class="caveat">Simulation of calibration error at fixed discrimination, not a reanalysis of any model. Latent scores are drawn once and never change, so the AUC is identical in all three settings; the mapping from score to stated probability is sharpened or flattened by a temperature. Expected calibration error uses ten equal-width bins.</p>
+  </section>
+  <section class="panel prose">
+    <div class="panel-head"><span class="tag">D</span><h2>what the reading buys</h2></div>
+    <p>Calibration is <strong>invisible to every ranking metric</strong>, so a model can pass AUC, C-index and accuracy while its stated probabilities are badly wrong.</p>
+    <p>The failure is directional: networks are <strong>overconfident by default</strong>, and the overconfidence is worst on the hard cases, which are the ones a clinician most needs flagged.</p>
+    <p>Temperature scaling is one scalar on a validation set. It changes no ranking and usually removes most of the error, so there is little reason not to do it.</p>
+    <p>For a digital twin intended to inform a decision, <strong>the expected calibration error belongs next to the C-index</strong>, because the interval is what the clinician is actually being asked to trust.</p>
+  </section>
+  </div>
+  <div class="page" id="p3" hidden>
+
+  <section class="panel">
+    <div class="panel-head"><span class="tag">E</span><h2>state space of prior work</h2></div>
+    <div class="plot">
+      <canvas id="c"></canvas>
+      <button class="node" data-i="0" aria-current="true">pipelines at scale</button>
+      <button class="node" data-i="1">networks in dementia</button>
+      <button class="node" data-i="2">bodies, no sensors</button>
+      <button class="node" data-i="3">states from signals</button>
+    </div>
+    <div class="legend">
+      <span class="k" id="k">01</span>
+      <h3 id="t">pipelines at scale</h3>
+      <p id="d">An automated FSL and Luigi diffusion-imaging pipeline at <em>UMCG Groningen</em>, run unattended across a cohort.</p>
+    </div>
+  </section>
+  <section class="panel">
+    <div class="panel-head"><span class="tag">F</span><h2>what i'd bring</h2></div>
+    <ul class="bring">
+      <li><span>01</span><div>An automated FSL and Luigi diffusion pipeline at UMCG Groningen, run unattended across a cohort.</div></li>
+      <li><span>02</span><div>Subject-specific haemodynamic response estimation in ADNI, which is a regularised inverse problem in a different modality.</div></li>
+      <li><span>03</span><div>A biomedical engineering degree and current R&amp;D work, so the modelling and the instrument are not separate subjects to me.</div></li>
+      <li><span>04</span><div>Reproducible analysis in Python and R, version controlled and documented.</div></li>
+    </ul>
+  </section>
+  </div>
+
+  <footer>
+    <span class="mail"><code>augustine0521@gmail.com</code><button class="copy" id="cp">copy</button></span>
+    <a href="https://www.linkedin.com/in/augustine-w-bezalel-5a985a250" target="_blank" rel="noopener">linkedin</a>
+  </footer>
+</div>
+<script>
+const DATA = [
+  {k:"01", t:"pipelines at scale",
+   d:'An automated FSL and Luigi diffusion-imaging pipeline at <em>UMCG Groningen</em>, run unattended across a cohort, relating arterial calcification to white-matter injury measured by PSMD, a continuous rater-free small-vessel-disease marker derived from DTI.'},
+  {k:"02", t:"networks in dementia",
+   d:'Final-year thesis: subject-specific haemodynamic response functions estimated from resting-state fMRI in the <em>ADNI</em> cohort, treating the vascular component of the BOLD signal as a measurement in its own right rather than a nuisance to regress away.'},
+  {k:"03", t:"bodies, no sensors",
+   d:'Gait disorders detected from Wi-Fi channel state information, nothing worn and nothing seen, validated on participants the model had never encountered. <em>IEEE SPS SIGMA grant (USD 4,000) with Dr Deepak Mishra, UNSW Sydney; submitted to ICASSP 2027</em>.'},
+  {k:"04", t:"states from signals",
+   d:'Affect from canine vocalisations (<em>41st World Veterinary Association Congress, Tokyo</em>) and a webcam gaze-tracking system for attention assessment in children with ASD (<em>finalist, NeuroDesign in HRI</em>). Hands-on MRI, PET and hybrid PET/MRI at <em>NIMHANS</em>; now in R&amp;D at <em>Siemens Healthineers</em>.'}
+];
+const SF = ["Three questions I came away with from the cardiac digital twin work, and where I could contribute.","Why a model can rank <b>perfectly</b> and still be systematically overconfident.","Four years of imaging pipelines and inverse problems."];
+
+const MONO = '"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace';
+function chip(c,x,y,w,h,label,mode){
+  c.save();
+  if(mode==="ghost"){ c.setLineDash([3,3]); c.strokeStyle=col.accent2; c.globalAlpha=.75;
+    c.strokeRect(x,y,w,h); c.setLineDash([]); c.fillStyle=col.accent2; }
+  else { c.strokeStyle=col.rule; c.strokeRect(x,y,w,h); c.fillStyle = mode==="hot"?col.accent:col.muted; }
+  c.font="10.5px "+MONO; c.textAlign="center"; c.textBaseline="middle";
+  c.fillText(label,x+w/2,y+h/2+0.5); c.restore();
+}
+function lab(c,x,y,t,color,size,align){
+  c.save(); c.font=(size||10.5)+"px "+MONO; c.textAlign=align||"left";
+  c.textBaseline="middle"; c.fillStyle=color||col.muted; c.fillText(t,x,y); c.restore();
+}
+function rng(seed){ let s=seed>>>0; return ()=>{ s=(s*1664525+1013904223)>>>0; return s/4294967296; }; }
+function gauss(r){ let u=0,v=0; while(!u)u=r(); while(!v)v=r(); return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v); }
+function pear(a,b){
+  const n=a.length, ma=a.reduce((x,y)=>x+y,0)/n, mb=b.reduce((x,y)=>x+y,0)/n;
+  let sa=0,sb=0,sab=0;
+  for(let i=0;i<n;i++){ const da=a[i]-ma, db=b[i]-mb; sa+=da*da; sb+=db*db; sab+=da*db; }
+  return sab/Math.sqrt(sa*sb||1);
+}
+function hrfKern(len,TR,peak,disp){
+  const h=[];
+  for(let i=0;i<len;i++){
+    const t=i*TR;
+    const v=Math.pow(t/peak, peak*peak/(disp*disp))*Math.exp(-(t-peak)*peak/(disp*disp));
+    h.push(isFinite(v)&&v>0?v:0);
+  }
+  const s=h.reduce((x,y)=>x+y,0)||1;
+  return h.map(v=>v/s);
+}
+
+
+
+function axes(c,L,R,T,B){ c.strokeStyle=col.rule; c.lineWidth=1;
+  c.beginPath(); c.moveTo(L,B); c.lineTo(R,B); c.moveTo(L,T); c.lineTo(L,B); c.stroke(); }
+
+const qc=document.getElementById("qf"), qx=qc.getContext("2d");
+let qw=0,qh=0,qsel=0,qT=0,qm=0;
+function qResize(){ const r=fitCanvas(qc); if(r){ qw=r.width; qh=r.height; } }
+function qSelect(i){ if(i!==qsel){ qsel=i; qm=0; } }
+function qFrame(){ if(!qw) return; qT+=dt; qm=Math.min(1,qm+dt*4);
+  qx.clearRect(0,0,qw,qh); qx.globalAlpha=.25+.75*qm;
+  if(qsel===0) qRel(); else if(qsel===1) qPrior(); else qFwd();
+  qx.globalAlpha=1; }
+function qRel(){
+  lab(qx,qw*0.04,qh*0.13,"confidence against truth",col.ink,11);
+  const L=qw*0.18,R=qw*0.88,B=qh*0.82,T=qh*0.26; axes(qx,L,R,T,B);
+  qx.strokeStyle=col.rule; qx.setLineDash([3,3]);
+  qx.beginPath(); qx.moveTo(L,B); qx.lineTo(R,T); qx.stroke(); qx.setLineDash([]);
+  qx.strokeStyle=col.accent2; qx.lineWidth=2.4; qx.beginPath();
+  for(let i=0;i<=24;i++){ const t=i/24, c=L+(R-L)*t, a=B-(B-T)*Math.pow(t,1.75);
+    i?qx.lineTo(c,a):qx.moveTo(c,a); }
+  qx.stroke();
+  lab(qx,qw*0.04,qh*0.22,"actual accuracy",col.muted,10);
+  lab(qx,qw*0.5,qh*0.94,"stated confidence",col.muted,10,"center");
+  lab(qx,R-6,B-(B-T)*0.42,"below the line",col.accent2,10,"right");
+}
+function qPrior(){
+  lab(qx,qw*0.04,qh*0.13,"many solutions, one prior",col.ink,11);
+  const L=qw*0.14,R=qw*0.90,B=qh*0.80,T=qh*0.30; axes(qx,L,R,T,B);
+  qx.strokeStyle=col.accent2; qx.lineWidth=2.4;
+  qx.beginPath(); qx.moveTo(L+(R-L)*0.08,B-(B-T)*0.10); qx.lineTo(L+(R-L)*0.92,B-(B-T)*0.90); qx.stroke();
+  const p=(Math.sin(qT*0.7)*0.5+0.5);
+  qx.fillStyle=col.accent;
+  qx.beginPath(); qx.arc(L+(R-L)*(0.08+p*0.84),B-(B-T)*(0.10+p*0.80),5,0,Math.PI*2); qx.fill();
+  lab(qx,qw*0.18,qh*0.42,"all of this fits the ECG equally well",col.accent2,10);
+  lab(qx,qw*0.5,qh*0.93,"conductivity",col.muted,10,"center");
+  lab(qx,qw*0.04,qh*0.24,"activation time",col.muted,10);
+}
+function qFwd(){
+  lab(qx,qw*0.04,qh*0.13,"predict the next scan",col.ink,11);
+  const y=qh*0.56;
+  for(let i=0;i<3;i++) chip(qx,qw*(0.10+i*0.20),y-16,qw*0.17,32,"visit "+(i+1),"");
+  chip(qx,qw*0.70,y-16,qw*0.17,32,"predicted","ghost");
+  qx.strokeStyle=col.accent; qx.setLineDash([4,3]); qx.lineWidth=1.6;
+  qx.beginPath(); qx.moveTo(qw*0.67,y); qx.lineTo(qw*0.70,y); qx.stroke(); qx.setLineDash([]);
+  lab(qx,qw*0.04,qh*0.86,"ground truth arrives at the next appointment",col.accent,10);
+}
+
+const capc=document.getElementById("cap"), cx=capc.getContext("2d");
+let cw2=0,ch2=0, temp=0;
+const TEMPS=[0.20,0.63,1.35];
+let base=null, res={bins:[],ece:0,auc:0,hi:{n:0,acc:0}};
+function makeBase(){
+  const r=rng(1717), N=3000, out=[];
+  for(let i=0;i<N;i++){
+    const y=r()<0.5?1:0;
+    const s=(y?1.45:-1.45)+gauss(r)*1.35;
+    out.push({y:y,s:s});
+  }
+  return out;
+}
+function recompute(){
+  if(!base) base=makeBase();
+  const Tt=TEMPS[temp];
+  const pr=base.map(o=>({y:o.y,p:1/(1+Math.exp(-o.s/Tt)),s:o.s}));
+  const NB=10, bins=[];
+  for(let b=0;b<NB;b++) bins.push({n:0,acc:0,conf:0});
+  for(const o of pr){
+    const pred=o.p>=0.5?1:0;
+    const conf=o.p>=0.5?o.p:1-o.p;
+    const b=Math.min(NB-1,Math.floor((conf-0.5)/0.5*NB));
+    bins[b].n++; bins[b].conf+=conf; bins[b].acc+=(pred===o.y?1:0);
+  }
+  let ece=0, N=pr.length;
+  for(const b of bins){ if(b.n){ b.acc/=b.n; b.conf/=b.n; ece+=(b.n/N)*Math.abs(b.acc-b.conf); } }
+  const pos=pr.filter(o=>o.y===1).map(o=>o.s), neg=pr.filter(o=>o.y===0).map(o=>o.s);
+  let wins=0, M=240;
+  for(let i=0;i<M;i++) for(let j=0;j<M;j++){ if(pos[i]>neg[j]) wins++; }
+  const hiArr=pr.filter(o=>(o.p>=0.5?o.p:1-o.p)>=0.95);
+  const hiAcc=hiArr.length?hiArr.filter(o=>((o.p>=0.5?1:0)===o.y)).length/hiArr.length:0;
+  res={bins:bins, ece:ece, auc:wins/(M*M), hi:{n:hiArr.length,acc:hiAcc}};
+}
+function capResize(){ const r=fitCanvas(capc); if(r){ cw2=r.width; ch2=r.height; } }
+function capFrame(){
+  if(!cw2) return;
+  cx.clearRect(0,0,cw2,ch2);
+  const L=cw2*0.11,R=cw2*0.60,T=ch2*0.14,B=ch2*0.82;
+  axes(cx,L,R,T,B);
+  cx.strokeStyle=col.rule; cx.setLineDash([3,3]);
+  cx.beginPath(); cx.moveTo(L,B); cx.lineTo(R,T); cx.stroke(); cx.setLineDash([]);
+  const bw=(R-L)/res.bins.length;
+  res.bins.forEach(function(b,i){
+    if(!b.n) return;
+    const x=L+i*bw;
+    const yc=B-(B-T)*((b.conf-0.5)/0.5);
+    const ya=B-(B-T)*((b.acc-0.5)/0.5);
+    cx.globalAlpha=0.30; cx.fillStyle=col.accent2;
+    cx.fillRect(x+1,Math.min(yc,ya),bw-2,Math.abs(ya-yc));
+    cx.globalAlpha=1;
+    cx.fillStyle=col.accent;
+    cx.beginPath(); cx.arc(x+bw/2,ya,3.2,0,Math.PI*2); cx.fill();
+  });
+  lab(cx,L,T-10,"actual accuracy",col.muted,10);
+  lab(cx,(L+R)/2,B+22,"stated confidence",col.muted,10,"center");
+  lab(cx,L+8,T+14,"shaded = calibration gap",col.accent2,10);
+  const rx=R+cw2*0.07;
+  cx.save(); cx.textAlign="left";
+  cx.font="600 "+Math.round(Math.min(cw2*0.075,32))+"px "+MONO;
+  cx.fillStyle = res.ece>0.05?col.accent2:col.accent; cx.textBaseline="middle";
+  cx.fillText(res.ece.toFixed(3), rx, T+28);
+  cx.restore();
+  lab(cx,rx,T+58,"expected calibration error",col.ink,10.5);
+  lab(cx,rx,T+80,"AUC "+res.auc.toFixed(3)+", unchanged",col.muted,10);
+  lab(cx,rx,T+102,"of those called 95%+ sure:",col.muted,10);
+  lab(cx,rx,T+120,(res.hi.acc*100).toFixed(1)+"% were right",col.accent,10.5);
+}
+function press(id,on){ document.getElementById(id).setAttribute("aria-pressed",on?"true":"false"); }
+function upd(){
+  press("g-over",temp===0); press("g-cal",temp===1); press("g-under",temp===2);
+  recompute();
+  document.getElementById("hint").textContent =
+    ["overconfident","temperature scaled","underconfident"][temp]+
+    ": ECE "+res.ece.toFixed(3)+", AUC "+res.auc.toFixed(3)+
+    ", and of those called 95% sure, "+(res.hi.acc*100).toFixed(1)+"% were right.";
+}
+document.getElementById("g-over").onclick=()=>{temp=0;upd();};
+document.getElementById("g-cal").onclick=()=>{temp=1;upd();};
+document.getElementById("g-under").onclick=()=>{temp=2;upd();};
+upd();
+
+const P = [[0.13,0.70],[0.39,0.28],[0.63,0.64],[0.88,0.26]];
+const SEG = 110;
+const cv = document.getElementById("c"), ctx = cv.getContext("2d");
+const nodes = [...document.querySelectorAll(".node")];
+const kEl = document.getElementById("k"), tEl = document.getElementById("t"), dEl = document.getElementById("d");
+let W=0,H=0,path=[],sel=0,pos=0,target=0,col={};
+let last = performance.now(), dt = 1/60;
+
+function readColors(){
+  const s = getComputedStyle(document.documentElement);
+  col = {rule:s.getPropertyValue("--rule").trim(),accent:s.getPropertyValue("--accent").trim(),
+    accent2:s.getPropertyValue("--accent-2").trim(),muted:s.getPropertyValue("--muted").trim(),
+    panel:s.getPropertyValue("--panel").trim(),ink:s.getPropertyValue("--ink").trim(),
+    paper:s.getPropertyValue("--paper").trim()};
+}
+function catmull(p0,p1,p2,p3,t){
+  const t2=t*t,t3=t2*t;
+  return [0.5*((2*p1[0])+(-p0[0]+p2[0])*t+(2*p0[0]-5*p1[0]+4*p2[0]-p3[0])*t2+(-p0[0]+3*p1[0]-3*p2[0]+p3[0])*t3),
+          0.5*((2*p1[1])+(-p0[1]+p2[1])*t+(2*p0[1]-5*p1[1]+4*p2[1]-p3[1])*t2+(-p0[1]+3*p1[1]-3*p2[1]+p3[1])*t3)];
+}
+function buildPath(){
+  path=[]; const pts=[P[0],...P,P[P.length-1]];
+  for(let i=1;i<pts.length-2;i++)
+    for(let j=0;j<SEG;j++){ const q=catmull(pts[i-1],pts[i],pts[i+1],pts[i+2],j/SEG); path.push([q[0]*W,q[1]*H]); }
+  path.push([P[P.length-1][0]*W,P[P.length-1][1]*H]);
+}
+function fitCanvas(el){
+  if(!el) return null;
+  const r = el.getBoundingClientRect();
+  if(!r.width || !r.height) return null;
+  const dpr = Math.min(window.devicePixelRatio||1,2);
+  el.width = Math.round(r.width*dpr); el.height = Math.round(r.height*dpr);
+  el.getContext("2d").setTransform(dpr,0,0,dpr,0,0);
+  return r;
+}
+function resize(){
+  const r = fitCanvas(cv); if(!r) return;
+  W = r.width; H = r.height; buildPath();
+  nodes.forEach((n,i)=>{ n.style.left=(P[i][0]*100)+"%"; n.style.top=(P[i][1]*100-(i%2?13:-13))+"%"; });
+}
+function drawStateSpace(){
+  ctx.clearRect(0,0,W,H);
+  ctx.strokeStyle=col.rule; ctx.lineWidth=1; ctx.beginPath();
+  for(let i=1;i<6;i++){const x=W*i/6;ctx.moveTo(x,0);ctx.lineTo(x,H);}
+  for(let i=1;i<4;i++){const y=H*i/4;ctx.moveTo(0,y);ctx.lineTo(W,y);}
+  ctx.stroke();
+  ctx.strokeStyle=col.accent; ctx.globalAlpha=.34; ctx.lineWidth=1.5;
+  ctx.beginPath(); ctx.moveTo(path[0][0],path[0][1]);
+  for(const pt of path) ctx.lineTo(pt[0],pt[1]);
+  ctx.stroke(); ctx.globalAlpha=1;
+  P.forEach((p,i)=>{
+    const x=p[0]*W,y=p[1]*H,on=i===sel;
+    if(on){
+      ctx.strokeStyle=col.accent; ctx.globalAlpha=.4; ctx.lineWidth=1;
+      ctx.beginPath(); ctx.arc(x,y,13,0,Math.PI*2); ctx.stroke();
+      ctx.globalAlpha=.18; ctx.beginPath(); ctx.arc(x,y,20,0,Math.PI*2); ctx.stroke(); ctx.globalAlpha=1;
+    }
+    ctx.fillStyle=on?col.accent:col.muted; ctx.globalAlpha=on?1:.5;
+    ctx.beginPath(); ctx.arc(x,y,on?4.5:3,0,Math.PI*2); ctx.fill(); ctx.globalAlpha=1;
+  });
+  pos += (target-pos)*0.075;
+  const idx=Math.max(0,Math.min(path.length-1,Math.round(pos)));
+  const d0=path[idx];
+  ctx.fillStyle=col.panel; ctx.beginPath(); ctx.arc(d0[0],d0[1],7,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle=col.accent2; ctx.beginPath(); ctx.arc(d0[0],d0[1],4,0,Math.PI*2); ctx.fill();
+}
+function select(i){
+  sel=i; target=i*SEG;
+  const d=DATA[i]; kEl.textContent=d.k; tEl.textContent=d.t; dEl.innerHTML=d.d;
+  nodes.forEach((n,j)=>n.setAttribute("aria-current",j===i?"true":"false"));
+}
+nodes.forEach(n=>n.addEventListener("click",()=>select(+n.dataset.i)));
+cv.addEventListener("click",e=>{
+  const r=cv.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top;
+  let best=-1,bd=30;
+  P.forEach((p,i)=>{const d=Math.hypot(p[0]*W-mx,p[1]*H-my); if(d<bd){bd=d;best=i;}});
+  if(best>=0) select(best);
+});
+document.getElementById("cp").addEventListener("click",async e=>{
+  const btn=e.currentTarget;
+  try{ await navigator.clipboard.writeText("augustine0521@gmail.com"); btn.textContent="copied"; }
+  catch(_){ btn.textContent="select it"; }
+  setTimeout(()=>btn.textContent="copy",1500);
+});
+const navBtns=[...document.querySelectorAll("nav button")];
+const pageEls=[1,2,3].map(i=>document.getElementById("p"+i));
+function show(p){
+  pageEls.forEach((el,i)=>{ if(el) el.hidden = (i+1)!==p; });
+  navBtns.forEach(b=>b.setAttribute("aria-current", (+b.dataset.p)===p ? "true":"false"));
+  document.getElementById("sf").innerHTML = SF[p-1];
+  if(p===1) qResize();
+  if(p===2) capResize();
+  if(p===3) resize();
+  if(location.hash !== "#"+p) history.replaceState(null,"","#"+p);
+}
+navBtns.forEach(b=>b.addEventListener("click",()=>show(+b.dataset.p)));
+document.querySelectorAll(".track>button").forEach((b,i)=>{
+  b.addEventListener("click",()=>{
+    const tr=b.parentElement, open=tr.dataset.open==="true";
+    document.querySelectorAll(".track").forEach(t=>{t.dataset.open="false";t.querySelector("button").setAttribute("aria-expanded","false");});
+    if(!open){ tr.dataset.open="true"; b.setAttribute("aria-expanded","true"); qSelect(i); }
+  });
+});
+function frame(){
+  const now=performance.now();
+  dt=Math.min(0.05,(now-last)/1000); last=now;
+  if(W) drawStateSpace();
+  qFrame(); capFrame();
+  requestAnimationFrame(frame);
+}
+readColors();
+if(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").addEventListener)
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change",readColors);
+new ResizeObserver(()=>{resize();qResize();capResize();}).observe(document.body);
+window.addEventListener("resize",()=>{resize();qResize();capResize();});
+select(0);
+qSelect(0);
+const hv=parseInt((location.hash||"").slice(1),10);
+show(hv>=1&&hv<=3?hv:1);
+requestAnimationFrame(frame);
+
+
+</script>
+</body>
+</html>
